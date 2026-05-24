@@ -1,1 +1,1040 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CatHub — Rencontres félines pour adultes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange:    #FF6B00;
+      --orange-lt: #FF8C33;
+      --orange-dim:#3D1F00;
+      --black:     #0A0A0A;
+      --dark:      #111111;
+      --card:      #181818;
+      --border:    rgba(255,107,0,0.18);
+      --white:     #FFFFFF;
+      --grey:      #888888;
+      --grey-lt:   #CCCCCC;
+    }
 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 4px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem;
+      height: 64px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 34px; height: 34px;
+      background: var(--orange);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+
+    .logo span { color: var(--orange); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--grey);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
+
+    .btn {
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 9px 22px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--grey-lt);
+    }
+    .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+    .btn-orange {
+      background: var(--orange);
+      border: 1px solid var(--orange);
+      color: var(--white);
+    }
+    .btn-orange:hover { background: var(--orange-lt); transform: translateY(-1px); box-shadow: 0 0 24px rgba(255,107,0,0.45); }
+
+    /* ── AGE GATE ── */
+    .age-gate {
+      position: fixed; inset: 0; z-index: 999;
+      background: var(--black);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .age-gate h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .age-gate p { font-size: 15px; color: var(--grey); max-width: 380px; margin: 0 auto 2rem; line-height: 1.6; }
+
+    .age-gate-btns { display: flex; gap: 12px; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+      padding: 100px 5rem 4rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,107,0,0.18) 0%, transparent 70%);
+      top: 50%; left: 45%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+
+    .hero-grid-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,107,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,107,0,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-left { position: relative; z-index: 1; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--orange);
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(60px, 8vw, 100px);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      animation: fadeUp 0.5s 0.1s ease both;
+    }
+
+    .hero h1 .accent { color: var(--orange); }
+
+    .hero-sub {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--grey);
+      max-width: 440px;
+      margin: 1.5rem 0 2.5rem;
+      line-height: 1.7;
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      animation: fadeUp 0.5s 0.3s ease both;
+    }
+
+    .btn-lg { padding: 13px 30px; font-size: 13px; border-radius: 4px; }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3.5rem;
+      animation: fadeUp 0.5s 0.4s ease both;
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px;
+      letter-spacing: 0.04em;
+      color: var(--orange);
+      line-height: 1;
+    }
+
+    .stat-label { font-size: 11px; color: var(--grey); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+    /* RIGHT — CARD STACK */
+    .hero-right {
+      display: flex; justify-content: center; align-items: center;
+      position: relative; z-index: 1;
+      animation: fadeUp 0.5s 0.25s ease both;
+    }
+
+    .card-stack { position: relative; width: 300px; height: 380px; }
+
+    .stack-card {
+      position: absolute;
+      width: 260px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .stack-card.c1 { bottom: 0; left: 0; transform: rotate(-6deg); opacity: 0.5; }
+    .stack-card.c2 { bottom: 20px; left: 15px; transform: rotate(-2deg); opacity: 0.75; }
+    .stack-card.c3 {
+      bottom: 40px; left: 30px;
+      transform: rotate(0deg);
+      opacity: 1;
+      box-shadow: 0 0 40px rgba(255,107,0,0.2);
+      border-color: rgba(255,107,0,0.4);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .card-emoji { font-size: 64px; display: block; margin-bottom: 10px; }
+    .card-name { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 0.05em; }
+    .card-info { font-size: 12px; color: var(--grey); margin-top: 4px; }
+
+    .card-tags { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+
+    .ctag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--orange-dim);
+      color: var(--orange);
+      padding: 3px 10px;
+      border-radius: 2px;
+    }
+
+    .card-match {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .match-pct {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: var(--orange);
+    }
+
+    .match-label { font-size: 10px; color: var(--grey); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    .card-actions { display: flex; gap: 8px; margin-top: 1rem; }
+
+    .card-btn {
+      flex: 1;
+      padding: 9px 0;
+      border-radius: 4px;
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .card-btn.pass { background: rgba(255,255,255,0.06); color: var(--grey); }
+    .card-btn.pass:hover { background: rgba(255,255,255,0.12); }
+    .card-btn.like { background: var(--orange); color: var(--white); }
+    .card-btn.like:hover { background: var(--orange-lt); }
+
+    /* ── HOW IT WORKS ── */
+    .section {
+      padding: 6rem 5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .section-tag::after { content: ''; flex: 0 0 30px; height: 1px; background: var(--orange); }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 4vw, 56px);
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      color: var(--white);
+      max-width: 540px;
+      margin-bottom: 3.5rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .step {
+      padding: 2rem;
+      border-right: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+
+    .step:last-child { border-right: none; }
+    .step:hover { background: rgba(255,107,0,0.04); }
+
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      color: var(--orange);
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .step h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .step p { font-size: 13px; color: var(--grey); line-height: 1.7; }
+
+    /* ── PROFILES ── */
+    .profiles-section {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 6rem 5rem;
+    }
+
+    .profiles-inner { max-width: 1200px; margin: 0 auto; }
+
+    .profiles-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 2.5rem;
+    }
+
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .profile-card {
+      background: var(--card);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .profile-card:hover { background: #1e1e1e; }
+
+    .profile-card.featured {
+      background: rgba(255,107,0,0.08);
+    }
+
+    .online-dot {
+      position: absolute; top: 12px; right: 12px;
+      width: 8px; height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(34,197,94,0.6);
+    }
+
+    .profile-emoji { font-size: 52px; display: block; margin-bottom: 8px; }
+    .profile-name { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.05em; color: var(--white); }
+    .profile-breed { font-size: 11px; color: var(--grey); margin-top: 3px; }
+
+    .profile-tags { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+
+    .ptag {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgba(255,107,0,0.12);
+      color: rgba(255,107,0,0.9);
+      padding: 2px 8px; border-radius: 2px;
+    }
+
+    .profile-like-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 8px 0;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--grey);
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .profile-like-btn:hover { border-color: var(--orange); color: var(--orange); }
+    .profile-like-btn.liked { background: var(--orange); border-color: var(--orange); color: var(--white); }
+
+    /* ── TESTIMONIALS ── */
+    .testi-section { padding: 6rem 5rem; max-width: 1200px; margin: 0 auto; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 3rem;
+    }
+
+    .testi-card {
+      background: var(--card);
+      padding: 2rem;
+    }
+
+    .testi-card:hover { background: #1a1a1a; }
+
+    .testi-quote {
+      font-size: 15px;
+      color: var(--grey-lt);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testi-quote::before { content: '"'; color: var(--orange); font-size: 28px; font-family: 'Bebas Neue'; line-height: 0; vertical-align: -8px; margin-right: 4px; }
+
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar { font-size: 28px; }
+    .testi-name { font-size: 13px; font-weight: 700; color: var(--white); }
+    .testi-sub { font-size: 11px; color: var(--grey); }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--orange);
+      padding: 6rem 5rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .cta-section::before {
+      content: 'CATHUB';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 300px;
+      letter-spacing: -0.02em;
+      color: rgba(0,0,0,0.12);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .cta-section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 6vw, 72px);
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+      position: relative; z-index: 1;
+    }
+
+    .cta-section p {
+      font-size: 15px; color: rgba(255,255,255,0.75);
+      margin-bottom: 2.5rem;
+      position: relative; z-index: 1;
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: var(--white);
+      border: 1px solid var(--black);
+      position: relative; z-index: 1;
+    }
+
+    .btn-dark:hover { background: var(--dark); box-shadow: 0 8px 30px rgba(0,0,0,0.4); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .footer-logo span { color: var(--orange); }
+
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-links a { font-size: 12px; color: var(--grey); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--orange); }
+
+    .footer-copy { font-size: 11px; color: #333; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(0,0,0,0.85);
+      align-items: center; justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.5rem;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+      animation: fadeUp 0.25s ease both;
+    }
+
+    .modal h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 34px;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+
+    .modal p { font-size: 13px; color: var(--grey); margin-bottom: 1.5rem; }
+
+    .modal-close {
+      position: absolute; top: 1rem; right: 1.25rem;
+      background: none; border: none;
+      font-size: 20px; cursor: pointer;
+      color: var(--grey); transition: color 0.2s;
+    }
+
+    .modal-close:hover { color: var(--white); }
+
+    .form-group { text-align: left; margin-bottom: 1rem; }
+
+    .form-group label {
+      display: block; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--grey); margin-bottom: 6px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+      background: rgba(255,255,255,0.04);
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus, .form-group select:focus { border-color: var(--orange); }
+    .form-group select option { background: var(--card); color: var(--white); }
+
+    .modal-btn {
+      width: 100%; padding: 12px 0;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      background: var(--orange); color: var(--white);
+      border: none; border-radius: 4px; cursor: pointer;
+      transition: all 0.2s; margin-top: 0.5rem;
+    }
+
+    .modal-btn:hover { background: var(--orange-lt); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%       { transform: translateY(-12px) rotate(1deg); }
+    }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 100px 1.5rem 4rem; }
+      .hero-right { display: none; }
+      .section, .profiles-section, .testi-section { padding: 4rem 1.5rem; }
+      .cta-section { padding: 4rem 1.5rem; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; }
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- AGE GATE -->
+<div class="age-gate" id="ageGate">
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.2em;color:var(--orange);margin-bottom:1rem">🐾 CATHUB</div>
+  <h2>Êtes-vous majeur ?</h2>
+  <p>Ce site est réservé aux personnes de 18 ans et plus. Veuillez confirmer votre âge pour accéder au contenu.</p>
+  <div class="age-gate-btns">
+    <button class="btn btn-orange btn-lg" onclick="enterSite()">J'ai 18 ans ou plus</button>
+    <a href="https://google.com" class="btn btn-ghost btn-lg">Quitter</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">🐾</div>
+    Cat<span>Hub</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#comment-ca-marche">Fonctionnement</a></li>
+    <li><a href="#profils">Profils</a></li>
+    <li><a href="#" onclick="openModal('register');return false">Premium</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#" class="btn btn-ghost" onclick="openModal('login');return false">Connexion</a>
+    <a href="#" class="btn btn-orange" onclick="openModal('register');return false">Inscrire mon chat</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-left">
+    <div class="eyebrow">Rencontres félines</div>
+
+    <h1>
+      TROUVE<br>
+      TON <span class="accent">MATCH</span><br>
+      FÉLIN
+    </h1>
+
+    <p class="hero-sub">
+      CatHub est le premier site de rencontre sérieux pour chats. Algorithme de compatibilité, profils vérifiés, messagerie sécurisée. Votre félin mérite de trouver l'âme sœur.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#" class="btn btn-orange btn-lg" onclick="openModal('register');return false">Créer un profil — Gratuit</a>
+      <a href="#profils" class="btn btn-ghost btn-lg">Voir les profils</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">24K+</div>
+        <div class="stat-label">Chats inscrits</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8 200</div>
+        <div class="stat-label">Rencontres</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Satisfaits</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="card-stack">
+      <div class="stack-card c1">
+        <span class="card-emoji">🐱</span>
+        <div class="card-name">Noisette</div>
+        <div class="card-info">4 ans · Européen · Marseille</div>
+      </div>
+      <div class="stack-card c2">
+        <span class="card-emoji">🐈‍⬛</span>
+        <div class="card-name">Luna</div>
+        <div class="card-info">3 ans · Persan · Paris</div>
+      </div>
+      <div class="stack-card c3">
+        <div class="online-dot"></div>
+        <span class="card-emoji">🐈</span>
+        <div class="card-name">Milo</div>
+        <div class="card-info">2 ans · Maine Coon · Lyon</div>
+        <div class="card-tags">
+          <span class="ctag">joueur</span>
+          <span class="ctag">câlin</span>
+          <span class="ctag">sociable</span>
+        </div>
+        <div class="card-match">
+          <div>
+            <div class="match-pct">94%</div>
+            <div class="match-label">Compatibilité</div>
+          </div>
+          <div style="font-size:28px">💛</div>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn pass" onclick="nextCard(this)">✕ Passer</button>
+          <button class="card-btn like" onclick="likeCard(this)">♥ Liker</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="comment-ca-marche">
+  <div class="section-tag">Fonctionnement</div>
+  <h2 class="section-title">Simple. Rapide. Efficace.</h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Créez le profil de votre chat</h3>
+      <p>Race, âge, caractère, habitudes. Plus le profil est précis, meilleures sont les suggestions.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>L'algorithme trouve les matchs</h3>
+      <p>Analyse comportementale, affinités de race, proximité géographique. La science au service du ronron.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Messagez les maîtres</h3>
+      <p>Chat sécurisé entre propriétaires pour organiser la première rencontre supervisée.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>La magie opère</h3>
+      <p>Première rencontre, coup de foudre, success story. Des milliers de couples heureux déjà.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILES -->
+<section class="profiles-section" id="profils">
+  <div class="profiles-inner">
+    <div class="profiles-header">
+      <div>
+        <div class="section-tag">En ligne maintenant</div>
+        <h2 class="section-title" style="margin-bottom:0">Profils disponibles</h2>
+      </div>
+      <a href="#" class="btn btn-ghost" onclick="openModal('register');return false">Voir tous les profils →</a>
+    </div>
+
+    <div class="profiles-grid">
+      <div class="profile-card featured">
+        <div class="online-dot"></div>
+        <span class="profile-emoji">🐈</span>
+        <div class="profile-name">Milo</div>
+        <div class="profile-breed">Maine Coon · 2 ans · Lyon</div>
+        <div class="profile-tags">
+          <span class="ptag">joueur</span>
+          <span class="ptag">câlin</span>
+        </div>
+        <button class="profile-like-btn" onclick="toggleLike(this)">♥ Liker</button>
+      </div>
+      <div class="profile-card">
+        <div class="online-dot"></div>
+        <span class="profile-emoji">🐈‍⬛</span>
+        <div class="profile-name">Luna</div>
+        <div class="profile-breed">Persan · 3 ans · Paris</div>
+        <div class="profile-tags">
+          <span class="ptag">royale</span>
+          <span class="ptag">douce</span>
+        </div>
+        <button class="profile-like-btn" onclick="toggleLike(this)">♥ Liker</button>
+      </div>
+      <div class="profile-card">
+        <span class="profile-emoji">😺</span>
+        <div class="profile-name">Simba</div>
+        <div class="profile-breed">Bengal · 1 an · Bordeaux</div>
+        <div class="profile-tags">
+          <span class="ptag">sportif</span>
+          <span class="ptag">curieux</span>
+        </div>
+        <button class="profile-like-btn" onclick="toggleLike(this)">♥ Liker</button>
+      </div>
+      <div class="profile-card">
+        <div class="online-dot"></div>
+        <span class="profile-emoji">🙀</span>
+        <div class="profile-name">Noisette</div>
+        <div class="profile-breed">Européen · 4 ans · Marseille</div>
+        <div class="profile-tags">
+          <span class="ptag">sage</span>
+          <span class="ptag">discret</span>
+        </div>
+        <button class="profile-like-btn" onclick="toggleLike(this)">♥ Liker</button>
+      </div>
+      <div class="profile-card">
+        <span class="profile-emoji">😸</span>
+        <div class="profile-name">Caramel</div>
+        <div class="profile-breed">Siamois · 2 ans · Nantes</div>
+        <div class="profile-tags">
+          <span class="ptag">bavard</span>
+          <span class="ptag">loyal</span>
+        </div>
+        <button class="profile-like-btn" onclick="toggleLike(this)">♥ Liker</button>
+      </div>
+      <div class="profile-card">
+        <div class="online-dot"></div>
+        <span class="profile-emoji">🐱</span>
+        <div class="profile-name">Olive</div>
+        <div class="profile-breed">British · 5 ans · Lille</div>
+        <div class="profile-tags">
+          <span class="ptag">zen</span>
+          <span class="ptag">affectueuse</span>
+        </div>
+        <button class="profile-like-btn" onclick="toggleLike(this)">♥ Liker</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <div class="section-tag">Témoignages</div>
+  <h2 class="section-title">Ils ont trouvé l'âme sœur</h2>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-quote">Milo et Luna se sont rencontrés via CatHub. Dès le premier regard, c'était évident. Inséparables depuis 6 mois.</div>
+      <div class="testi-author">
+        <div class="testi-avatar">🧑‍🦱</div>
+        <div>
+          <div class="testi-name">Sophie & Thomas</div>
+          <div class="testi-sub">Parents de Milo & Luna · Lyon</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">3 matchs en 24h pour Simba. L'algorithme est bluffant de précision sur le caractère et les habitudes de vie.</div>
+      <div class="testi-author">
+        <div class="testi-avatar">👩</div>
+        <div>
+          <div class="testi-name">Camille</div>
+          <div class="testi-sub">Maîtresse de Simba · Bordeaux</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">Il a trouvé une chatte avec exactement le même rythme de sieste que mon Caramel. Incroyable compatibilité.</div>
+      <div class="testi-author">
+        <div class="testi-avatar">🧔</div>
+        <div>
+          <div class="testi-name">Lucas</div>
+          <div class="testi-sub">Maître de Caramel · Nantes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>VOTRE CHAT MÉRITE<br>DE TROUVER L'AMOUR</h2>
+  <p>Inscription gratuite · Sans carte bancaire · Profil en 2 minutes</p>
+  <a href="#" class="btn btn-dark btn-lg" onclick="openModal('register');return false">Inscrire mon chat maintenant 🐾</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🐾 Cat<span>Hub</span></div>
+  <div class="footer-links">
+    <a href="#">Mentions légales</a>
+    <a href="#">CGU</a>
+    <a href="#">Confidentialité</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 CatHub — 18+ uniquement</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+  /* Age gate */
+  function enterSite() {
+    document.getElementById('ageGate').style.display = 'none';
+  }
+
+  /* Modals */
+  const modals = {
+    register: `
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:0.2em;color:var(--orange);margin-bottom:0.75rem">🐾 CATHUB</div>
+      <h2>Inscrire mon chat</h2>
+      <p>Profil gratuit en 2 minutes</p>
+      <div class="form-group"><label>Nom du chat</label><input type="text" placeholder="Ex: Milo, Luna…"></div>
+      <div class="form-group"><label>Race</label>
+        <select>
+          <option>Maine Coon</option><option>Persan</option><option>Bengal</option>
+          <option>Siamois</option><option>Européen</option><option>British Shorthair</option><option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Âge</label><input type="text" placeholder="Ex: 2 ans"></div>
+      <div class="form-group"><label>Ville</label><input type="text" placeholder="Ex: Paris, Lyon…"></div>
+      <div class="form-group"><label>Votre email</label><input type="email" placeholder="votre@email.com"></div>
+      <button class="modal-btn">Créer le profil — Gratuit</button>
+    `,
+    login: `
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:0.2em;color:var(--orange);margin-bottom:0.75rem">🐾 CATHUB</div>
+      <h2>Connexion</h2>
+      <p>Ravi de vous revoir</p>
+      <div class="form-group"><label>Email</label><input type="email" placeholder="votre@email.com"></div>
+      <div class="form-group"><label>Mot de passe</label><input type="password" placeholder="••••••••"></div>
+      <button class="modal-btn">Se connecter</button>
+      <p style="margin-top:1rem;font-size:12px;color:var(--grey)">Pas encore inscrit ? <a href="#" style="color:var(--orange)" onclick="openModal('register');return false">Créer un profil</a></p>
+    `
+  };
+
+  function openModal(type) {
+    document.getElementById('modalContent').innerHTML = modals[type];
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  /* Like buttons */
+  function toggleLike(btn) {
+    btn.classList.toggle('liked');
+    btn.textContent = btn.classList.contains('liked') ? '💛 Liké !' : '♥ Liker';
+  }
+
+  /* Card stack */
+  const cats = [
+    { emoji: '🐱', name: 'Noisette', info: '4 ans · Européen · Marseille', tags: ['sage','discret'], match: '87' },
+    { emoji: '😸', name: 'Caramel', info: '2 ans · Siamois · Nantes', tags: ['bavard','loyal'], match: '91' },
+    { emoji: '🐈', name: 'Milo', info: '2 ans · Maine Coon · Lyon', tags: ['joueur','câlin'], match: '94' },
+  ];
+  let idx = cats.length - 1;
+
+  function updateCard() {
+    const c = cats[idx];
+    const card = document.querySelector('.stack-card.c3');
+    card.querySelector('.card-emoji').textContent = c.emoji;
+    card.querySelector('.card-name').textContent = c.name;
+    card.querySelector('.card-info').textContent = c.info;
+    card.querySelector('.card-tags').innerHTML = c.tags.map(t => `<span class="ctag">${t}</span>`).join('');
+    card.querySelector('.match-pct').textContent = c.match + '%';
+  }
+
+  function nextCard() {
+    idx = (idx - 1 + cats.length) % cats.length;
+    updateCard();
+  }
+
+  function likeCard(btn) {
+    btn.textContent = '💛 Liké !';
+    btn.style.background = '#22c55e';
+    setTimeout(() => { btn.textContent = '♥ Liker'; btn.style.background = 'var(--orange)'; nextCard(); }, 700);
+  }
+</script>
+</body>
+</html>
